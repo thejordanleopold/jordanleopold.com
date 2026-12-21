@@ -1,10 +1,10 @@
 # One entry per project. Fields: name, desc, url (optional), repo (optional), github (optional), current (optional), past (optional), tech (comma-separated, optional)
 ---
-name: Centur
+name: CENTUR
 desc: An agentic professional network and CRM.
 url: https://www.centur.app
 current: true
-mockup: iphone
+previewStatus: Coming Soon
 tech: AI, Network, React, Mastra AI
 ---
 
@@ -49,7 +49,6 @@ tech: Music, React, Node.js
 ---
 name: Agentic AI Workshop
 desc: Everything Jordan has learned relating to fullstack agentic AI development.
-repo: agentic-ai-workshop
 github: true
 ---
 
@@ -63,7 +62,7 @@ github: true
 ---
 name: MediaBay
 desc: Open source online video downloader and editor. Not currently functioning — work in progress.
-repo: mediabay
+repo: MediaBay
 github: true
 ---
 

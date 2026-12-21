@@ -93,8 +93,9 @@ console.log('Building content.js...');
 const about     = parseAbout(read('about.md'));
 const projects  = processProjects(parseMultiEntry(read('projects.md')));
 const blog      = parseMultiEntry(read('blog.md'));
-const events    = parseMultiEntry(read('events.md'));
-const speaking  = parseMultiEntry(read('speaking.md'));
+const showEvents = false;
+const events    = showEvents ? parseMultiEntry(read('events.md')) : [];
+const speaking  = showEvents ? parseMultiEntry(read('speaking.md')) : [];
 const books     = processBooks(parseMultiEntry(read('books.md')));
 const instagram = parseInstagram(read('instagram.md'));
 const linkedin  = parseMultiEntry(read('linkedin.md'));
@@ -113,3 +114,16 @@ const output = [
 
 fs.writeFileSync(OUT, output, 'utf8');
 console.log('✓ content.js built (' + output.length + ' bytes)');
+
+// Keep the résumé editable as a compact HTML fragment and ship a static page.
+function escapeText(value) {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+const booking = fs.readFileSync(path.join(ROOT, 'booking.html'), 'utf8').trim();
+const page = fs.readFileSync(path.join(ROOT, 'page.html'), 'utf8')
+  .replace('{{GITHUB_USERNAME}}', () => encodeURIComponent(about.github))
+  .replaceAll('<!-- BOOKING -->', () => booking)
+  .replace(/<!-- EVENTS -->\n([\s\S]*?)<!-- END EVENTS -->\n/g, showEvents ? '$1' : '')
+  .replace('<!-- EXPERIENCE -->', () => fs.readFileSync(path.join(ROOT, 'experience.html'), 'utf8'))
+  .replace('<!-- BIO -->', () => escapeText(about.bio.replace(/([^.!?])$/, '$1.')));
+fs.writeFileSync(path.join(ROOT, 'index.html'), '<!-- Generated from page.html by node build.js -->\n' + page);
