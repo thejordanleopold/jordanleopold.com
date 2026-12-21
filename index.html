@@ -1,1970 +1,248 @@
-<!DOCTYPE html>
+<!-- Generated from page.html by node build.js -->
+<!doctype html>
 <html lang="en">
 <head>
-  <title>Jordan Leopold | 21ST CENTURION</title>
   <meta charset="utf-8">
+  <title>Jordan Leopold | 21ST CENTURION</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Jordan Leopold | Entrepreneur, Advocate &amp; Gentleman">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Jordan Leopold, design engineer and founder of CENTUR. Projects, startup advisory, experience and bookshelf.">
   <meta property="og:site_name" content="Jordan Leopold | 21ST CENTURION">
   <meta property="og:title" content="Jordan Leopold | 21ST CENTURION">
-  <meta property="og:type" content="website">
   <meta property="og:description" content="Jordan Leopold | Entrepreneur, Advocate &amp; Gentleman">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-  <link href="https://fonts.googleapis.com/css2?display=swap&family=Bebas+Neue:ital,wght@0,400;1,400&family=Alexandria:ital,wght@0,300;1,300" rel="stylesheet" type="text/css">
-  <style>
-    /* === RESET === */
-    html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,details,embed,figure,figcaption,footer,header,hgroup,menu,nav,output,ruby,section,summary,time,mark,audio,video{margin:0;padding:0;border:0;font-size:100%;font:inherit;vertical-align:baseline;}
-    article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section{display:block;}
-    body{line-height:1;}
-    ol,ul{list-style:none;}
-    blockquote,q{quotes:none;}
-    blockquote::before,blockquote::after,q::before,q::after{content:'';content:none;}
-    table{border-collapse:collapse;border-spacing:0;}
-    body{-webkit-text-size-adjust:100%}
-    mark{background-color:transparent;color:inherit}
-    input::-moz-focus-inner{border:0;padding:0}
-    input[type="text"],input[type="email"],select,textarea{-moz-appearance:none;-webkit-appearance:none;appearance:none}
-    *,*::before,*::after{box-sizing:border-box;}
-    button{background:none;border:none;cursor:pointer;font:inherit;color:inherit;}
-
-    /* === ROOT VARIABLES === */
-    :root {
-      --background-height: 100dvh;
-      --viewport-height: 100dvh;
-      --site-language-alignment: left;
-      --site-language-direction: ltr;
-      --site-language-flex-alignment: flex-start;
-      --accent: #1A7A76;
-      --text: #1C1C1C;
-    }
-
-    html { font-size: clamp(9pt, 0.5vw + 8pt, 16pt); }
-
-    /* === BODY === */
-    body {
-      line-height: 1.0;
-      min-height: var(--viewport-height);
-      min-width: 320px;
-      overflow-x: hidden;
-      word-wrap: break-word;
-      background-color: #000000;
-    }
-
-    /* Page fade-in overlay */
-    body::after {
-      background-color: #F7F7F7;
-      content: '';
-      display: block;
-      pointer-events: none;
-      position: fixed;
-      z-index: 2;
-      height: 100%;
-      left: 0;
-      opacity: 0;
-      top: 0;
-      transition: opacity 3.75s ease-in-out 0s, visibility 3.75s 0s;
-      visibility: hidden;
-      width: 100%;
-    }
-    body.is-loading::after { opacity: 1; visibility: visible; }
-
-    /* === BACKGROUND VIDEO === */
-    .site-bg {
-      height: var(--background-height);
-      left: 0;
-      overflow: hidden;
-      pointer-events: none;
-      position: fixed;
-      top: 0;
-      width: 100vw;
-      z-index: 0;
-      background-color: #000;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: cover;
-    }
-    /* Scale by height: viewport always filled vertically; wider-than-screen frames crop on the sides (overflow hidden on .site-bg) */
-    .site-bg video {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      height: 100%;
-      width: auto;
-      max-height: 100%;
-    }
-    .site-bg-fade {
-      position: absolute;
-      inset: 0;
-      background: #000;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 1;
-      transition: opacity 2s ease;
-    }
-    .site-bg-fade.visible { opacity: 1; transition: none; }
-
-    /* === LAYOUT === */
-    .site-wrapper {
-      -webkit-overflow-scrolling: touch;
-      align-items: flex-start;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: var(--viewport-height);
-      overflow: hidden;
-      position: relative;
-      z-index: 2;
-      padding: 0 3rem 0 0;
-    }
-
-    /* === CARD === */
-    .site-main {
-      --border-radius-tl: 0;
-      --border-radius-tr: 1rem;
-      --border-radius-br: 1rem;
-      --border-radius-bl: 0;
-      --card-bg: rgba(250,250,250,0.97);
-      align-items: stretch;
-      display: flex;
-      flex-grow: 0;
-      flex-shrink: 0;
-      justify-content: center;
-      max-width: 100%;
-      height: 100dvh;
-      max-height: 100dvh;
-      overflow-y: auto;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-      position: relative;
-      z-index: 1;
-      background: linear-gradient(to right, var(--card-bg) 55%, rgba(250,250,250,0.6) 100%);
-      box-shadow: 0rem 1.75rem 2rem 0rem rgba(0,0,0,0.12);
-      border-radius: var(--border-radius-tl) var(--border-radius-tr) var(--border-radius-br) var(--border-radius-bl);
-      border-top: none;
-      border-bottom: none;
-      transition: opacity 1s ease 0s, transform 1s ease 0s;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(0,0,0,0.15) transparent;
-    }
-    .site-main::-webkit-scrollbar { width: 4px; }
-    .site-main::-webkit-scrollbar-track { background: transparent; }
-    .site-main::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 99px; }
-    body.is-loading .site-main { opacity: 0; transform: translateX(-1.6875rem); }
-
-    .site-main > .inner {
-      --padding-horizontal: 2.75rem;
-      --padding-vertical: 1.75rem;
-      --spacing: 1.1rem;
-      --width: 35rem;
-      display: flex;
-      flex-direction: column;
-      max-width: 100%;
-      width: var(--width);
-      padding: var(--padding-vertical) 0 0 var(--padding-horizontal);
-      position: relative;
-      align-self: flex-start;
-      min-height: 100%;
-    }
-    /* Sticky header wrapper */
-    .sticky-top {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      isolation: isolate;
-      background: transparent;
-      margin-left: calc(-1 * var(--padding-horizontal));
-      padding-left: var(--padding-horizontal);
-      padding-right: var(--padding-horizontal);
-      padding-bottom: 0.5rem;
-      transition: background 0.2s ease;
-    }
-    /* Frosted layer when scrolled: full strength left; fades from ~2/3 toward the right (mask + tint gradient) */
-    .sticky-top.is-stuck {
-      background: transparent;
-    }
-    .sticky-top.is-stuck::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      z-index: 0;
-      pointer-events: none;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: linear-gradient(to right, var(--card-bg) 0%, var(--card-bg) 58%, rgba(250,250,250,0.35) 76%, rgba(250,250,250,0) 100%);
-      mask-image: linear-gradient(to right, #000 0%, #000 66%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 66%, transparent 100%);
-    }
-    .sticky-top .card-header,
-    .sticky-top .tab-bar {
-      position: relative;
-      z-index: 1;
-    }
-    /* Card header and tab bar keep the right padding */
-    .card-header { padding-right: 0; }
-    .tab-bar { padding-right: 0; }
-
-    /* Header section (logo + title + buttons) — always visible */
-    .card-header > * { margin-top: var(--spacing); margin-bottom: var(--spacing); }
-    .card-header > :first-child { margin-top: 0 !important; }
-    .card-header > :last-child { margin-bottom: 0 !important; }
-
-    /* === LOGO === */
-    .image-component { display: block; line-height: 0; max-width: 100%; position: relative; }
-    .image-component > .frame {
-      -webkit-backface-visibility: hidden;
-      display: inline-block;
-      max-width: 100%;
-      overflow: hidden;
-      vertical-align: top;
-      width: 100%;
-    }
-    .image-component > .frame > img { border-radius: 0 !important; max-width: 100%; vertical-align: top; width: inherit; }
-    .image-component.style-1 > .frame {
-      width: 4.67rem;
-      border-radius: 100%;
-      border: 1px solid rgba(0,0,0,0.09);
-    }
-    .image-component.style-1 > .frame > img { border-radius: inherit !important; padding: 0.25rem; }
-
-    /* === HEADING === */
-    .text-component { direction: var(--site-language-direction); position: relative; }
-    .text-component span.p { display: block; position: relative; }
-    .text-component.style-2 {
-      color: var(--text);
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2em, 4vw + 0.5em, 3.375em);
-      line-height: 1;
-      font-weight: 400;
-      margin-top: 2rem !important;
-      margin-bottom: 1rem !important;
-    }
-    .text-component.style-1 {
-      color: var(--text);
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.875em;
-      line-height: 1.75;
-      font-weight: 300;
-    }
-    .text-component.style-1 a { color: var(--accent); text-decoration: underline; }
-    .text-component.style-1 a:hover { text-decoration: none; }
-    .text-component.style-1 span.p:nth-child(n+2) { margin-top: 1.5rem; }
-
-    /* === SOCIAL BUTTONS === */
-    .buttons-component {
-      cursor: default;
-      display: flex;
-      justify-content: flex-start;
-      padding: 0;
-    }
-    .buttons-component > li { max-width: 100%; }
-    .buttons-component > li > a {
-      align-items: center;
-      justify-content: center;
-      max-width: 100%;
-      text-align: center;
-      text-decoration: none;
-      vertical-align: middle;
-      white-space: nowrap;
-    }
-    .buttons-component.style-1 { gap: 0.75rem; flex-direction: row; flex-wrap: wrap; }
-    .buttons-component.style-1 > li > a {
-      display: inline-flex;
-      height: 1.75rem;
-      line-height: 1.75rem;
-      padding: 0 0.8rem;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      font-size: 0.8em;
-      font-weight: 400;
-      border-radius: 3rem;
-      background-color: var(--text);
-      color: #FFFFFF;
-      transition: transform 0.25s ease, background-color 0.25s ease;
-    }
-    .buttons-component.style-1 > li > a > svg {
-      display: block;
-      fill: #FFFFFF;
-      flex-grow: 0;
-      flex-shrink: 0;
-      height: 100%;
-      min-width: 16px;
-      width: 1em;
-      margin-left: -0.125em;
-      margin-right: 0.625rem;
-      pointer-events: none;
-    }
-    .buttons-component.style-1 > li > a > .label { overflow: hidden; }
-    .buttons-component.style-1 > li > a:hover { background-color: var(--accent) !important; transform: scale(1.025); }
-
-    /* === TAB BAR === */
-    .tab-bar {
-      display: flex;
-      gap: 0;
-      border-bottom: 1px solid rgba(0,0,0,0.25);
-      margin-top: 0.625rem;
-      flex-shrink: 0;
-    }
-    .tab-btn {
-      flex: none;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
-      padding: 0.5rem 0.6rem;
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.625em;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(28,28,28,0.65);
-      transition: color 150ms, border-color 150ms;
-      white-space: nowrap;
-    }
-    .tab-btn:hover { color: rgba(28,28,28,0.9); }
-    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
-
-    /* === PANEL CONTAINER === */
-    .panel-container {
-      padding-top: 1.25rem;
-      padding-bottom: 4rem;
-    }
-
-    /* Panels restore right padding that .inner no longer provides */
-    .panel { padding-right: var(--padding-horizontal); padding-top: 1.5rem; }
-
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* === SECTION: ABOUT === */
-    .about-bio {
-      color: var(--text);
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.875em;
-      line-height: 1.75;
-      font-weight: 300;
-      margin-bottom: 1.25rem;
-    }
-
-    /* === SECTION: SERVICES === */
-    .services-section { margin-top: 1.5rem; }
-    .services-heading {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.5em;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      color: var(--text);
-      margin-top: 2rem;
-      margin-bottom: 0.5rem;
-    }
-    .panel > .services-heading:first-child { margin-top: 0; }
-    #panel-about { padding-top: 0.5rem; }
-    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .service-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      padding: 0.875rem;
-      border: 1px solid rgba(0,0,0,0.07);
-      border-radius: 0.5rem;
-    }
-    .service-name {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.9em;
-      font-weight: 400;
-      color: var(--text);
-    }
-    .service-desc {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.8em;
-      font-weight: 300;
-      color: rgba(28,28,28,0.55);
-      line-height: 1.55;
-      flex: 1;
-    }
-    .service-cta {
-      align-self: flex-start;
-      margin-top: 0.4rem;
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.65em;
-      font-weight: 400;
-      color: #fff;
-      background: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 99px;
-      padding: 3px 10px;
-      white-space: nowrap;
-      text-decoration: none;
-      transition: opacity 150ms;
-    }
-    .service-cta:hover { opacity: 0.85; }
-    body.dark .service-item { border-color: rgba(255,255,255,0.07); }
-    body.dark .service-desc { color: rgba(240,240,240,0.55); }
-
-    /* === SECTION: RESUME === */
-    .resume-section {
-      display: grid;
-      grid-template-columns: max-content 1fr;
-      column-gap: 0.5rem;
-      row-gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-    .resume-section h3,
-    #events-list,
-    #speaking-list {
-      grid-column: 1 / -1;
-    }
-    .resume-section h3 {
-      grid-column: 1 / -1;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.5em;
-      color: var(--text);
-      margin-top: 2rem;
-      margin-bottom: 0;
-      letter-spacing: 0.02em;
-    }
-    .resume-section:first-child h3 { margin-top: 0; }
-    .timeline-entry,
-    .timeline-group {
-      display: grid;
-      grid-template-columns: subgrid;
-      grid-column: 1 / -1;
-      row-gap: 0;
-      align-items: start;
-    }
-    .timeline-entry > .timeline-body,
-    .timeline-group > .timeline-body {
-      padding-top: 0.25rem;
-      padding-bottom: 0.25rem;
-    }
-    .timeline-entry > .tg-company,
-    .timeline-group > .tg-company {
-      padding-top: 0;
-      padding-bottom: 0.1rem;
-    }
-    .timeline-entry > .timeline-body:last-child,
-    .timeline-group > .timeline-body:last-child {
-      padding-bottom: 0;
-    }
-    .timeline-entry .timeline-role,
-    .timeline-group .timeline-role { margin-bottom: 0; }
-    .timeline-date {
-      white-space: nowrap;
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.625em;
-      color: var(--accent);
-      font-weight: 300;
-      line-height: 1.4;
-    }
-    .timeline-body {
-      border-left: 2px solid rgba(26,122,118,0.25);
-      padding-left: 0.65rem;
-    }
-    .timeline-company {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.8em;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.1rem;
-    }
-    .timeline-company a {
-      color: var(--text);
-      text-decoration: none;
-    }
-    .timeline-role {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.625em;
-      color: rgba(28,28,28,0.65);
-      font-weight: 300;
-      margin-bottom: 0.5rem;
-    }
-    .timeline-bullets {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.775em;
-      color: rgba(28,28,28,0.8);
-      font-weight: 300;
-      line-height: 1.6;
-      list-style: disc;
-      padding-left: 1rem;
-    }
-    .timeline-bullets li { margin-bottom: 0.2rem; }
-
-    /* === SECTION: PROJECTS === */
-    #panel-projects { padding-top: 0; }
-    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
-    .project-section-label {
-      grid-column: 1 / -1;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.5em;
-      color: #000;
-      border-bottom: 1px solid rgba(0,0,0,0.1);
-      padding-bottom: 0.15rem;
-      margin-bottom: 0.125rem;
-    }
-    .project-section-label:not(:first-child) { margin-top: 0.5rem; }
-    .project-card {
-      background: rgba(0,0,0,0.04);
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 0.625rem;
-      padding: 0.875rem;
-    }
-    /* Featured cards (iphone mockup) span full width so they scroll independently */
-    .project-card[data-mockup="iphone"] { grid-column: 1 / -1; }
-    .project-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.25em;
-      color: var(--text);
-      margin-bottom: 0.3rem;
-      line-height: 1;
-    }
-    .project-desc {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.75em;
-      color: rgba(28,28,28,0.7);
-      font-weight: 300;
-      line-height: 1.5;
-      margin-bottom: 0.625rem;
-    }
-    .tech-pills { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.625rem; }
-    .tech-pill {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.6em;
-      padding: 2px 8px;
-      border-radius: 99px;
-      background: rgba(51,173,169,0.12);
-      color: var(--accent);
-      font-weight: 400;
-      letter-spacing: 0.02em;
-    }
-    .project-links { display: flex; gap: 0.5rem; flex-direction: column; }
-    .project-link {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.7em;
-      color: var(--text);
-      text-decoration: none;
-      opacity: 0.55;
-      transition: opacity 0.2s;
-    }
-    .project-link:hover { opacity: 1; }
-    .project-link-visit {
-      display: block;
-      text-align: center;
-      padding: 0.55rem 0;
-      border-radius: 0.5rem;
-      background: rgba(0,0,0,0.06);
-      border: 1px solid rgba(0,0,0,0.1);
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: var(--text);
-      text-decoration: none;
-      transition: background 0.2s, opacity 0.2s;
-      opacity: 0.8;
-    }
-    .project-link-visit:hover { background: rgba(0,0,0,0.12); opacity: 1; }
-    body.dark .project-link-visit {
-      background: rgba(255,255,255,0.07);
-      border-color: rgba(255,255,255,0.12);
-    }
-    body.dark .project-link-visit:hover { background: rgba(255,255,255,0.13); }
-    .project-stars {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.7em;
-      color: rgba(28,28,28,0.45);
-      margin-top: 0.4rem;
-    }
-    .github-section {
-      margin-top: 1.25rem;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(0,0,0,0.08);
-    }
-    .github-section h3 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.25em;
-      color: var(--text);
-      margin-bottom: 0.75rem;
-    }
-    .github-repos { display: flex; flex-direction: column; gap: 0.625rem; }
-    .github-repo {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.5rem 0.75rem;
-      background: rgba(0,0,0,0.03);
-      border: 1px solid rgba(0,0,0,0.07);
-      border-radius: 0.5rem;
-    }
-    .repo-name {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.775em;
-      font-weight: 400;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .repo-meta {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.7em;
-      color: rgba(28,28,28,0.45);
-    }
-
-    /* === SECTION: SOCIAL === */
-    .sub-tab-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .sub-tab-btn {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.75em;
-      padding: 4px 12px;
-      border-radius: 99px;
-      border: 1px solid rgba(0,0,0,0.15);
-      color: rgba(28,28,28,0.55);
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 150ms;
-      font-weight: 300;
-    }
-    .sub-tab-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .sub-tab-btn.active {
-      background: rgba(26,122,118,0.12);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .social-btns { display: flex; gap: 0.5rem; flex-wrap: nowrap; overflow-x: auto; overflow-y: visible; margin-bottom: 1.25rem; padding-bottom: 3px; scrollbar-width: none; }
-    .social-btns::-webkit-scrollbar { display: none; }
-    .social-btn {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.75em;
-      padding: 4px 12px;
-      border-radius: 99px;
-      border: 1px solid rgba(0,0,0,0.15);
-      color: rgba(28,28,28,0.55);
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 150ms;
-      font-weight: 300;
-    }
-    .social-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .social-btn.active { background: rgba(26,122,118,0.12); border-color: var(--accent); color: var(--accent); }
-    .social-btn-arrow {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      max-width: 0;
-      overflow: hidden;
-      opacity: 0;
-      margin-left: 0;
-      vertical-align: middle;
-      flex-shrink: 0;
-      transition: max-width 0.2s ease, opacity 0.2s ease, margin-left 0.2s ease;
-    }
-    .social-btn.active .social-btn-arrow { max-width: 1.25em; opacity: 1; margin-left: 0.3rem; }
-    .social-section { margin-bottom: 0.5rem; }
-    .social-feed { display: flex; flex-direction: column; gap: 0.875rem; }
-    .social-post {
-      padding: 0.875rem;
-      background: rgba(0,0,0,0.03);
-      border: 1px solid rgba(0,0,0,0.07);
-      border-radius: 0.625rem;
-    }
-    .social-post-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-    }
-    .social-post-platform {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.65em;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      font-weight: 400;
-    }
-    .social-post-date {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.65em;
-      color: rgba(28,28,28,0.4);
-      font-weight: 300;
-    }
-    .social-post-text {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.775em;
-      color: rgba(28,28,28,0.8);
-      font-weight: 300;
-      line-height: 1.6;
-    }
-    .social-post-link {
-      display: inline-block;
-      margin-top: 0.4rem;
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.625em;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .social-post-link:hover { text-decoration: underline; }
-    .social-coming-soon {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.8em;
-      color: rgba(28,28,28,0.4);
-      font-weight: 300;
-      text-align: center;
-      padding: 2rem 0;
-    }
-
-    /* === SECTION: EVENTS & SPEAKING === */
-    .list-section { display: flex; flex-direction: column; gap: 0; }
-    .year-group { margin-bottom: 1.25rem; }
-    .year-label {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.25em;
-      color: rgba(28,28,28,0.3);
-      margin-bottom: 0.5rem;
-      letter-spacing: 0.04em;
-    }
-    .list-entry {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-      padding: 0.625rem 0;
-      border-bottom: 1px solid rgba(0,0,0,0.06);
-    }
-    .list-entry:last-child { border-bottom: none; }
-    .entry-date {
-      flex: 0 0 5.5rem;
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.625em;
-      color: var(--accent);
-      font-weight: 300;
-      padding-top: 0.15rem;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-    .entry-body { flex: 1; min-width: 0; }
-    .entry-title {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.8em;
-      font-weight: 400;
-      color: var(--text);
-      margin-bottom: 0.1rem;
-      line-height: 1.4;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-    .entry-subtitle {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.72em;
-      color: rgba(28,28,28,0.55);
-      font-weight: 300;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-    .entry-badge {
-      flex-shrink: 0;
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.6em;
-      padding: 2px 8px;
-      border-radius: 99px;
-      border: 1px solid rgba(51,173,169,0.4);
-      color: var(--accent);
-      letter-spacing: 0.04em;
-      align-self: center;
-    }
-    .entry-links { display: flex; gap: 0.5rem; margin-top: 0.3rem; }
-    .entry-link {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.625em;
-      color: var(--accent);
-      text-decoration: none;
-      opacity: 0.7;
-    }
-    .entry-link:hover { opacity: 1; }
-
-    /* === SECTION: BLOG === */
-    .blog-list { display: flex; flex-direction: column; gap: 0; }
-    .blog-entry {
-      padding: 0.875rem 0;
-      border-bottom: 1px solid rgba(0,0,0,0.07);
-    }
-    .blog-entry:last-child { border-bottom: none; }
-    .blog-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.3em;
-      color: var(--text);
-      line-height: 1;
-      margin-bottom: 0.2rem;
-    }
-    .blog-date {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.625em;
-      color: var(--accent);
-      font-weight: 300;
-      margin-bottom: 0.4rem;
-    }
-    .blog-excerpt {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.775em;
-      color: rgba(28,28,28,0.7);
-      font-weight: 300;
-      line-height: 1.6;
-      margin-bottom: 0.4rem;
-    }
-    .blog-read-more {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.75em;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 400;
-    }
-    .blog-read-more:hover { text-decoration: underline; }
-
-    /* === SECTION: BOOKSHELF === */
-    .bookshelf-disclaimer {
-      float: right;
-      margin: 0 0 0.5rem 1rem;
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.6em;
-      font-weight: 300;
-      font-style: italic;
-      line-height: 1.4;
-      color: rgba(28,28,28,0.55);
-      text-align: right;
-      white-space: nowrap;
-    }
-    .bookshelf-list { display: flex; flex-direction: column; gap: 0.625rem; clear: both; }
-    .bookshelf-cat-heading {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.7em;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text);
-      margin-top: 1.25rem;
-      margin-bottom: 0.25rem;
-    }
-    .bookshelf-cat-heading:first-child { margin-top: 0; }
-    .textbook-subject-heading { font-family: system-ui, -apple-system, sans-serif; font-size: 0.65em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-top: 0.5rem; margin-bottom: -0.25rem; }
-    .textbook-subject-heading:first-child { margin-top: 0; }
-    .book-row {
-      display: flex;
-      gap: 0.875rem;
-      align-items: flex-start;
-    }
-    .book-cover {
-      width: 56px;
-      flex-shrink: 0;
-      border-radius: 3px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-      background: rgba(0,0,0,0.06);
-      min-height: 72px;
-      object-fit: cover;
-    }
-    .book-info { flex: 1; }
-    .book-title {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.8em;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.1rem;
-      line-height: 1.3;
-    }
-    .book-title a { color: inherit; text-decoration: none; }
-    .book-title a:hover { text-decoration: underline; }
-    .book-author {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.7em;
-      color: rgba(28,28,28,0.5);
-      font-weight: 300;
-      margin-bottom: 0.3rem;
-    }
-    .book-note {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.725em;
-      color: rgba(28,28,28,0.65);
-      font-weight: 300;
-      line-height: 1.5;
-      margin-bottom: 0.3rem;
-    }
-    .book-stars { font-size: 0.8em; }
-    .star-filled { color: var(--accent); }
-    .star-empty { color: rgba(0,0,0,0.18); }
-
-    /* Placeholder state for unfilled sections */
-    .placeholder-msg {
-      font-family: 'Alexandria', sans-serif;
-      font-size: 0.8em;
-      color: rgba(28,28,28,0.35);
-      font-weight: 300;
-      text-align: center;
-      padding: 2.5rem 0;
-      line-height: 1.6;
-    }
-
-    /* === DARK MODE TOGGLE === */
-    .dark-toggle {
-      position: absolute;
-      top: 0.6rem;
-      right: 0.6rem;
-      bottom: auto;
-      left: auto;
-      transform: none;
-      z-index: 11;
-      width: 1.6rem;
-      height: 1.6rem;
-      border-radius: 50%;
-      border: 2px solid rgba(0,0,0,0.25);
-      color: rgba(28,28,28,0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color 150ms, color 150ms;
-    }
-    .dark-toggle:hover { border-color: var(--accent); color: var(--accent); }
-    .dark-toggle .icon-sun { display: none; }
-
-    /* === DARK MODE === */
-    body.dark { --text: #F0F0F0; --accent: #2EC4BE; }
-    body.dark .site-main { background: linear-gradient(to right, rgba(18,18,18,0.97) 55%, rgba(18,18,18,0.6) 100%); }
-    body.dark .sticky-top.is-stuck::before {
-      background: linear-gradient(to right, rgba(18,18,18,0.92) 0%, rgba(18,18,18,0.92) 58%, rgba(18,18,18,0.22) 76%, rgba(18,18,18,0) 100%);
-      mask-image: linear-gradient(to right, #000 0%, #000 66%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 66%, transparent 100%);
-    }
-    body.dark .site-main {
-      --card-bg: rgba(14,14,14,0.98);
-      border-top-color: rgba(255,255,255,0.06);
-      border-right-color: rgba(255,255,255,0.06);
-      border-bottom-color: rgba(255,255,255,0.06);
-      scrollbar-color: rgba(255,255,255,0.18) transparent;
-    }
-    body.dark .site-main::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); }
-    body.dark .image-component.style-1 > .frame { border-color: rgba(255,255,255,0.12); }
-    body.dark .tab-bar { border-bottom-color: rgba(255,255,255,0.25); }
-    body.dark .tab-btn { color: rgba(240,240,240,0.5); }
-    body.dark .tab-btn:hover { color: rgba(240,240,240,0.9); }
-    body.dark .tab-btn.active { color: var(--accent); }
-    body.dark .sub-tab-btn { border-color: rgba(255,255,255,0.15); color: rgba(240,240,240,0.5); }
-    body.dark .sub-tab-btn:hover { border-color: var(--accent); color: var(--accent); }
-    body.dark .social-btn { border-color: rgba(255,255,255,0.15); color: rgba(240,240,240,0.5); }
-    body.dark .social-btn:hover { border-color: var(--accent); color: var(--accent); }
-    body.dark .timeline-body { border-left-color: rgba(26,122,118,0.4); }
-    body.dark .timeline-role { color: rgba(240,240,240,0.6); }
-    body.dark .resume-section h3 { border-bottom-color: rgba(255,255,255,0.1); color: rgba(240,240,240,0.7); }
-    body.dark .resume-entry-title { color: rgba(240,240,240,0.92); }
-    body.dark .resume-entry-org { color: rgba(240,240,240,0.65); }
-    body.dark .resume-entry-meta { color: rgba(240,240,240,0.55); }
-    body.dark .about-bio { color: rgba(240,240,240,0.82); }
-    body.dark .bookshelf-cat-heading { border-bottom-color: rgba(255,255,255,0.1); }
-    body.dark .bookshelf-disclaimer { color: rgba(240,240,240,0.5); }
-    body.dark .book-author { color: rgba(240,240,240,0.6); }
-    body.dark .book-note { color: rgba(240,240,240,0.7); }
-    body.dark .book-cover { background: rgba(255,255,255,0.05); box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
-    body.dark .star-empty { color: rgba(255,255,255,0.15); }
-    body.dark .placeholder-msg { color: rgba(240,240,240,0.25); }
-    body.dark .year-label { color: rgba(240,240,240,0.5); }
-    body.dark .entry-subtitle { color: rgba(240,240,240,0.6); }
-    body.dark .list-entry { border-bottom-color: rgba(255,255,255,0.06); }
-    body.dark .blog-entry { border-bottom-color: rgba(255,255,255,0.06); }
-    body.dark .blog-excerpt { color: rgba(240,240,240,0.6); }
-    body.dark .social-post-date { color: rgba(240,240,240,0.38); }
-    body.dark .social-post-text { color: rgba(240,240,240,0.72); }
-    body.dark .social-coming-soon { color: rgba(240,240,240,0.35); }
-    body.dark .project-section-label { color: rgba(240,240,240,0.9); border-bottom-color: rgba(255,255,255,0.1); }
-    body.dark .project-card { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08); }
-    body.dark .project-card--iphone { background: transparent; border-color: transparent; }
-    body.dark .project-name { color: rgba(240,240,240,0.9); }
-    body.dark .project-desc { color: rgba(240,240,240,0.6); }
-    body.dark .project-tech-tag { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); color: rgba(240,240,240,0.6); }
-
-    body.dark .dark-toggle { border-color: rgba(255,255,255,0.35); color: rgba(240,240,240,0.6); }
-    body.dark .dark-toggle:hover { border-color: var(--accent); color: var(--accent); }
-    body.dark .dark-toggle .icon-moon { display: none; }
-    body.dark .dark-toggle .icon-sun { display: flex; }
-
-    /* === RESPONSIVE === */
-    /* Font size scales smoothly via clamp() on html — no stepped overrides needed */
-    @media (max-width: 736px) {
-      .site-wrapper { padding: 0 2rem 0 0; }
-      .site-main > .inner { --padding-horizontal: 2rem; --padding-vertical: 2.5rem; --spacing: 1.25rem; }
-      .text-component.style-1 { font-size: 0.875em; width: 100%; }
-      .image-component.style-1 > .frame { width: 4.25rem; }
-    }
-    @media (max-width: 480px) {
-      .site-bg video {
-        object-fit: cover;
-        object-position: center;
-      }
-      .site-wrapper { padding: 0; }
-      .site-main {
-        height: 100dvh;
-        max-height: 100dvh;
-        border-radius: 0;
-        border-left: none;
-        border-right: none;
-      }
-      .site-main > .inner {
-        --padding-horizontal: 1.25rem;
-        --padding-vertical: 1.5rem;
-        --width: 100vw;
-      }
-      .tab-bar { overflow-x: auto; white-space: nowrap; }
-      .tab-bar::-webkit-scrollbar { display: none; }
-      .project-grid { grid-template-columns: 1fr; }
-      .buttons-component.style-1 { flex-wrap: wrap; }
-      .dark-toggle {
-        top: 0.6rem;
-        right: 0.6rem;
-      }
-    }
-    @media (max-width: 360px) {
-      .site-main > .inner { --padding-horizontal: 1rem; --padding-vertical: 1.25rem; --spacing: 1rem; }
-    }
-
-    /* === SECTION: PROJECT DEVICE MOCKUPS === */
-
-    /* iPhone card: flex row — card visual ends at phone's left edge */
-    .project-card--iphone {
-      display: flex;
-      align-items: stretch;
-      /* Strip card background/border off the outer wrapper */
-      background: transparent;
-      border: none;
-      padding: 0;
-      overflow: visible;
-      min-height: 433px;
-      margin-top: 2rem;
-      margin-bottom: 2rem;
-    }
-    /* Card visual styling lives only on the text portion */
-    .project-card-text {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      background: rgba(0,0,0,0.04);
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 0.625rem;
-      padding: 0.875rem;
-    }
-    body.dark .project-card-text {
-      background: rgba(255,255,255,0.04);
-      border-color: rgba(255,255,255,0.08);
-    }
-    .device-slot {
-      width: 205px;
-      flex-shrink: 0;
-      pointer-events: none;
-      position: relative;   /* phone positioned absolute within */
-    }
-    /* Phone slides up when the card first renders */
-    @keyframes iphoneSlideIn {
-      from { opacity: 0; transform: translateY(44px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .device-slot .device-iphone {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 200px;
-      animation: iphoneSlideIn 0.5s 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-    }
-
-    /* On desktop, stretch first iphone card to viewport height so CYPHER stays below fold */
-    @media (min-width: 901px) {
-      /* Gap between card text and phone, card text floats to bottom of card */
-      .project-card--iphone { gap: 0.75rem; }
-      .project-card-text { align-self: flex-end; justify-content: flex-start; }
-    }
-
-    @media (max-width: 900px) {
-      .project-card--iphone {
-        flex-direction: column-reverse;
-        align-items: center;
-        min-height: unset;
-      }
-      .device-slot {
-        display: flex;
-        justify-content: center;
-        width: 100%;
-        position: static;
-        height: auto;
-      }
-      .device-slot .device-iphone {
-        position: static;
-        transform: none;
-        animation: none;
-        width: clamp(120px, 35vw, 150px);
-      }
-    }
-
-    /* iPhone mockup — proportions scaled from logical 393×852 pt → 200px CSS width (0.509×) */
-    .device-iphone {
-      width: 100%;
-      aspect-ratio: 393 / 852;
-      background: #1C1C1E;
-      border-radius: 24px;
-      border: 2px solid #3A3A3C;
-      box-shadow: 0 40px 80px rgba(0,0,0,0.55),
-                  inset 0 0 0 1px rgba(255,255,255,0.07);
-      position: relative;
-      overflow: visible;
-    }
-    /* Dynamic Island — 126×37 pt at 0.509× = 64×19 px, top 11 pt = 6 px */
-    .device-dynamic-island {
-      position: absolute;
-      top: 6px; left: 50%;
-      transform: translateX(-50%);
-      width: 64px; height: 19px;
-      background: #000;
-      border-radius: 12px;
-      z-index: 2;
-    }
-    /* Action + Volume buttons (left side) */
-    .device-iphone::before {
-      content: '';
-      position: absolute;
-      left: -4px; top: 42px;
-      width: 4px; height: 65px;
-      background: #3A3A3C;
-      border-radius: 2px 0 0 2px;
-      box-shadow: 0 -22px 0 #3A3A3C; /* Action button above */
-    }
-    /* Power button (right side) */
-    .device-iphone::after {
-      content: '';
-      position: absolute;
-      right: -4px; top: 62px;
-      width: 4px; height: 35px;
-      background: #3A3A3C;
-      border-radius: 0 2px 2px 0;
-    }
-    /* Camera Control button (right side, lower) */
-    .device-camera-control {
-      position: absolute;
-      right: -4px; bottom: 56px;
-      width: 4px; height: 15px;
-      background: #3A3A3C;
-      border-radius: 0 2px 2px 0;
-    }
-    .device-screen {
-      margin: 0;
-      border-radius: 22px;
-      overflow: hidden;
-      height: 100%;
-    }
-    .device-screen-inner {
-      width: 100%; height: 100%;
-      background: linear-gradient(135deg, #1A7A76 0%, #0d3d3b 100%);
-      background-size: cover;
-      background-position: top;
-      position: relative;
-    }
-    /* Static screenshot or video recording inside phone screen */
-    .device-video, .device-img {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: top;
-    }
-    /* Project name label over placeholder gradient */
-    .device-label {
-      position: absolute;
-      bottom: 28px; left: 0; right: 0;
-      text-align: center;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.1rem;
-      color: rgba(255,255,255,0.5);
-      letter-spacing: 0.08em;
-    }
-
-
-  </style>
-</head>
-<body class="is-loading">
-
-  <!-- Background video -->
-  <div class="site-bg">
-    <video id="bg-video" src="assets/videos/bg.mp4" autoplay preload="auto" playsinline disablepictureinpicture disableremoteplayback webkit-playsinline muted></video>
-    <div class="site-bg-fade" id="bg-fade"></div>
-  </div>
-
-  <!-- SVG icon defs -->
-  <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 40 40" display="none" width="0" height="0">
-    <symbol id="icon-linkedin" viewBox="0 0 40 40">
-      <path d="M12.1,13.8v19.1H5.7V13.8C5.7,13.8,12.1,13.8,12.1,13.8z M12.5,7.9c0,0.9-0.3,1.7-1,2.4c-0.7,0.6-1.5,0.9-2.6,0.9h0 c-1.1,0-1.9-0.3-2.5-0.9c-0.6-0.6-1-1.4-1-2.4c0-1,0.3-1.7,1-2.4S7.9,4.6,9,4.6s1.9,0.3,2.6,0.9S12.5,6.9,12.5,7.9z M35,22v11h-6.4 V22.7c0-1.4-0.3-2.4-0.8-3.2c-0.5-0.8-1.3-1.1-2.4-1.1c-0.8,0-1.5,0.2-2,0.7c-0.5,0.4-1,1-1.2,1.7c-0.1,0.4-0.2,0.9-0.2,1.6v10.7 h-6.4c0-5.1,0-9.3,0-12.5s0-5.1,0-5.7l0-0.9H22v2.8h0c0.3-0.4,0.5-0.8,0.8-1.1c0.3-0.3,0.6-0.6,1.1-1c0.5-0.4,1-0.6,1.7-0.8 c0.7-0.2,1.4-0.3,2.2-0.3c2.2,0,4,0.7,5.3,2.2C34.4,17,35,19.1,35,22L35,22z"></path>
-    </symbol>
-    <symbol id="icon-instagram" viewBox="0 0 40 40">
-      <path d="M20,7c4.2,0,4.7,0,6.3,0.1c1.5,0.1,2.3,0.3,3,0.5C30,8,30.5,8.3,31.1,8.9c0.5,0.5,0.9,1.1,1.2,1.8c0.2,0.5,0.5,1.4,0.5,3 C33,15.3,33,15.8,33,20s0,4.7-0.1,6.3c-0.1,1.5-0.3,2.3-0.5,3c-0.3,0.7-0.6,1.2-1.2,1.8c-0.5,0.5-1.1,0.9-1.8,1.2 c-0.5,0.2-1.4,0.5-3,0.5C24.7,33,24.2,33,20,33s-4.7,0-6.3-0.1c-1.5-0.1-2.3-0.3-3-0.5C10,32,9.5,31.7,8.9,31.1 C8.4,30.6,8,30,7.7,29.3c-0.2-0.5-0.5-1.4-0.5-3C7,24.7,7,24.2,7,20s0-4.7,0.1-6.3c0.1-1.5,0.3-2.3,0.5-3C8,10,8.3,9.5,8.9,8.9 C9.4,8.4,10,8,10.7,7.7c0.5-0.2,1.4-0.5,3-0.5C15.3,7.1,15.8,7,20,7z M20,4.3c-4.3,0-4.8,0-6.5,0.1c-1.6,0-2.8,0.3-3.8,0.7 C8.7,5.5,7.8,6,6.9,6.9C6,7.8,5.5,8.7,5.1,9.7c-0.4,1-0.6,2.1-0.7,3.8c-0.1,1.7-0.1,2.2-0.1,6.5s0,4.8,0.1,6.5 c0,1.6,0.3,2.8,0.7,3.8c0.4,1,0.9,1.9,1.8,2.8c0.9,0.9,1.7,1.4,2.8,1.8c1,0.4,2.1,0.6,3.8,0.7c1.6,0.1,2.2,0.1,6.5,0.1 s4.8,0,6.5-0.1c1.6-0.1,2.9-0.3,3.8-0.7c1-0.4,1.9-0.9,2.8-1.8c0.9-0.9,1.4-1.7,1.8-2.8c0.4-1,0.6-2.1,0.7-3.8 c0.1-1.6,0.1-2.2,0.1-6.5s0-4.8-0.1-6.5c-0.1-1.6-0.3-2.9-0.7-3.8c-0.4-1-0.9-1.9-1.8-2.8c-0.9-0.9-1.7-1.4-2.8-1.8 c-1-0.4-2.1-0.6-3.8-0.7C24.8,4.3,24.3,4.3,20,4.3L20,4.3L20,4.3z"></path>
-      <path d="M20,11.9c-4.5,0-8.1,3.7-8.1,8.1s3.7,8.1,8.1,8.1s8.1-3.7,8.1-8.1S24.5,11.9,20,11.9z M20,25.2c-2.9,0-5.2-2.3-5.2-5.2 s2.3-5.2,5.2-5.2s5.2,2.3,5.2,5.2S22.9,25.2,20,25.2z"></path>
-      <path d="M30.6,11.6c0,1-0.8,1.9-1.9,1.9c-1,0-1.9-0.8-1.9-1.9s0.8-1.9,1.9-1.9C29.8,9.7,30.6,10.5,30.6,11.6z"></path>
-    </symbol>
-    <symbol id="icon-youtube" viewBox="0 0 40 40">
-      <path d="M24.3,27v4.2c0,0.9-0.3,1.3-0.8,1.3c-0.3,0-0.6-0.1-0.9-0.4v-6c0.3-0.3,0.6-0.4,0.9-0.4C24,25.6,24.3,26.1,24.3,27L24.3,27z M31.1,27v0.9h-1.8V27c0-0.9,0.3-1.4,0.9-1.4C30.8,25.6,31.1,26.1,31.1,27L31.1,27z M11.7,22.6h2.1v-1.9H7.6v1.9h2.1v11.4h2 L11.7,22.6L11.7,22.6z M17.5,34.1h1.8v-9.9h-1.8v7.6c-0.4,0.6-0.8,0.8-1.1,0.8c-0.2,0-0.4-0.1-0.4-0.4c0,0,0-0.3,0-0.7v-7.3h-1.8V32 c0,0.7,0.1,1.1,0.2,1.5c0.2,0.5,0.5,0.7,1.2,0.7c0.6,0,1.3-0.4,2-1.2L17.5,34.1L17.5,34.1z M26.1,31.1v-4c0-1-0.1-1.6-0.2-2 c-0.2-0.7-0.7-1.1-1.4-1.1c-0.7,0-1.3,0.4-1.9,1.1v-4.4h-1.8v13.3h1.8v-1c0.6,0.7,1.2,1.1,1.9,1.1c0.7,0,1.2-0.4,1.4-1.1 C26,32.7,26.1,32.1,26.1,31.1L26.1,31.1z M32.9,30.9v-0.3H31c0,0.7,0,1.1,0,1.2c-0.1,0.5-0.4,0.7-0.8,0.7c-0.6,0-0.9-0.5-0.9-1.4 v-1.7h3.6v-2.1c0-1.1-0.2-1.8-0.5-2.3c-0.5-0.7-1.2-1-2.1-1c-0.9,0-1.6,0.3-2.1,1c-0.4,0.5-0.6,1.3-0.6,2.3v3.5 c0,1.1,0.2,1.8,0.6,2.3c0.5,0.7,1.2,1,2.2,1c1,0,1.7-0.4,2.2-1.1c0.2-0.4,0.4-0.7,0.4-1.1C32.9,31.9,32.9,31.5,32.9,30.9L32.9,30.9z M20.7,12.5V8.3c0-0.9-0.3-1.4-0.9-1.4c-0.6,0-0.9,0.5-0.9,1.4v4.2c0,0.9,0.3,1.4,0.9,1.4C20.4,14,20.7,13.5,20.7,12.5z M35.1,27.6 c0,3.1-0.2,5.5-0.5,7c-0.2,0.8-0.6,1.5-1.2,2c-0.6,0.5-1.3,0.8-2,0.9c-2.5,0.3-6.2,0.4-11.1,0.4s-8.7-0.1-11.1-0.4 c-0.8-0.1-1.5-0.4-2.1-0.9c-0.6-0.5-1-1.2-1.2-2c-0.3-1.5-0.5-3.8-0.5-7c0-3.1,0.2-5.5,0.5-7c0.2-0.8,0.6-1.5,1.2-2 c0.6-0.5,1.3-0.9,2.1-0.9c2.5-0.3,6.2-0.4,11.1-0.4s8.7,0.1,11.1,0.4c0.8,0.1,1.5,0.4,2.1,0.9c0.6,0.5,1,1.2,1.2,2 C34.9,22.1,35.1,24.4,35.1,27.6z M15.1,2h2l-2.4,8v5.4h-2V10c-0.2-1-0.6-2.4-1.2-4.3c-0.5-1.4-0.9-2.6-1.3-3.8h2.1l1.4,5.3L15.1,2z M22.5,8.7v3.5c0,1.1-0.2,1.9-0.6,2.4c-0.5,0.7-1.2,1-2.1,1c-0.9,0-1.6-0.3-2.1-1c-0.4-0.5-0.6-1.3-0.6-2.4V8.7 c0-1.1,0.2-1.9,0.6-2.3c0.5-0.7,1.2-1,2.1-1c0.9,0,1.6,0.3,2.1,1C22.3,6.8,22.5,7.6,22.5,8.7z M29.2,5.4v10h-1.8v-1.1 c-0.7,0.8-1.4,1.2-2.1,1.2c-0.6,0-1-0.2-1.2-0.7C24,14.5,24,14,24,13.4V5.4h1.8v7.4c0,0.4,0,0.7,0,0.7c0,0.3,0.2,0.4,0.4,0.4 c0.4,0,0.7-0.3,1.1-0.9V5.4C27.4,5.4,29.2,5.4,29.2,5.4z"></path>
-    </symbol>
-    <symbol id="icon-x" viewBox="0 0 40 40">
-      <path d="M30.9 4h5.4L23.9 17.6 38.5 36h-11L18.8 25.4 8.7 36H3.3l13.2-15.1L3 4h11.3l8.4 10.1L30.9 4zm-1.9 28.8h3L11.2 7.1H8L29 32.8z"/>
-    </symbol>
-    <symbol id="icon-tiktok" viewBox="0 0 40 40">
-      <path d="M33 14.6c-3.2 0-6.1-1-8.4-2.8V27c0 6.1-5 11-11.1 11S2.5 33.1 2.5 27s5-11 11.1-11c.6 0 1.2.1 1.8.2v6.1c-.6-.2-1.2-.3-1.8-.3-2.8 0-5.1 2.3-5.1 5.1s2.3 5.1 5.1 5.1 5.1-2.3 5.1-5.1V2h5.9c.4 3.9 3.6 7 7.4 7.2v5.4z"/>
-    </symbol>
-  </svg>
-
-  <!-- Page content -->
-  <div class="site-wrapper">
-    <div class="site-main">
-      <div class="inner">
-
-        <!-- ── STICKY TOP (header + tab bar) ── -->
-        <div class="sticky-top">
-        <!-- ── CARD HEADER (always visible) ── -->
-        <div class="card-header">
-
-          <div class="image-component style-1">
-            <span class="frame">
-              <img src="assets/images/image01.jpg" alt="Jordan Leopold Logo">
-            </span>
-          </div>
-
-          <h1 class="text-component style-2">
-            <span class="p">Hi, I'm Jordan Leopold.</span>
-          </h1>
-
-          <div class="social-btns">
-            <button class="social-btn" data-platform="linkedin" data-url="https://www.linkedin.com/in/jordanleopold/">LinkedIn<svg class="social-btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><line x1="3" y1="13" x2="13" y2="3"/><polyline points="6,3 13,3 13,10"/></svg></button>
-            <button class="social-btn" data-platform="youtube" data-url="https://www.youtube.com/@TheJordanLeopold">YouTube<svg class="social-btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><line x1="3" y1="13" x2="13" y2="3"/><polyline points="6,3 13,3 13,10"/></svg></button>
-            <button class="social-btn" data-platform="x" data-url="https://x.com/jordansleopold">X<svg class="social-btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><line x1="3" y1="13" x2="13" y2="3"/><polyline points="6,3 13,3 13,10"/></svg></button>
-            <button class="social-btn" data-platform="instagram" data-url="https://www.instagram.com/startupiq_/">Instagram<svg class="social-btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><line x1="3" y1="13" x2="13" y2="3"/><polyline points="6,3 13,3 13,10"/></svg></button>
-            <button class="social-btn" data-platform="tiktok" data-url="https://tiktok.com/@jordanleopold">TikTok<svg class="social-btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><line x1="3" y1="13" x2="13" y2="3"/><polyline points="6,3 13,3 13,10"/></svg></button>
-          </div>
-
-        </div><!-- /.card-header -->
-
-        <!-- ── TAB BAR ── -->
-        <nav class="tab-bar" role="tablist">
-
-          <button class="tab-btn active" data-tab="about" role="tab" aria-selected="true">About</button>
-          <button class="tab-btn" data-tab="experience" role="tab" aria-selected="false">Experience</button>
-          <button class="tab-btn" data-tab="projects" role="tab" aria-selected="false">Projects</button>
-          <button class="tab-btn" data-tab="events" role="tab" aria-selected="false">Events</button>
-          <button class="tab-btn" data-tab="bookshelf" role="tab" aria-selected="false">Bookshelf</button>
-        </nav>
-        <button id="dark-toggle" class="dark-toggle" aria-label="Toggle dark mode">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="12" height="12"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
-        </button>
-        </div><!-- /.sticky-top -->
-
-        <!-- ── PANEL CONTAINER ── -->
-        <div class="panel-container">
-
-          <!-- ABOUT -->
-          <div class="panel" id="panel-about" role="tabpanel">
-            <h3 class="services-heading">About</h3>
-            <p class="about-bio" id="about-bio">
-              Jordan Leopold is an entrepreneur, venture capital professional, and political advocate based in the San Francisco Bay Area. With a background spanning enterprise sales, early-stage investing, and government affairs, he is currently building CLIENTEL — an agentic AI platform enabling the one-man sales team — while teaching himself software development.
-            </p>
-
-            <div class="services-section">
-<div class="services-grid">
-                <div class="service-item">
-                  <div class="service-name">Startup Sales</div>
-                  <div class="service-desc">I advise founders on ICP (Ideal Client Profile) discovery and go-to-market sales strategies for early stage startups.</div>
-                  <a class="service-cta" href="https://calendly.com/jordanleopold/30" target="_blank" rel="noopener noreferrer">Schedule Free Call</a>
-                </div>
-                <div class="service-item">
-                  <div class="service-name">Startup Fundraising</div>
-                  <div class="service-desc">I advise founders on fundraising strategy, investor acquisition, and pitch refinement for early stage startups.</div>
-                  <a class="service-cta" href="https://calendly.com/jordanleopold/30" target="_blank" rel="noopener noreferrer">Schedule Free Call</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-grid" id="project-grid">
-              <!-- Rendered by JS from CONTENT.projects -->
-            </div>
-
-          </div><!-- /#panel-about -->
-
-          <!-- EXPERIENCE -->
-          <div class="panel" id="panel-experience" role="tabpanel">
-
-            <div class="resume-section">
-              <h3>Experience</h3>
-
-              <div class="timeline-entry">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company"><a href="https://startupiq.pro/" target="_blank" rel="noopener noreferrer">Startup IQ</a></div>
-                </div>
-                <div class="timeline-date">Mar 2026 – Present</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">Founder · Full-time</div>
-                </div>
-              </div>
-
-              <div class="timeline-entry">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company"><a href="https://www.crunchbase.com/organization/newchip" target="_blank" rel="noopener noreferrer">Newchip Accelerator</a></div>
-                </div>
-                <div class="timeline-date">Feb 2022 – Jan 2023</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">Investor Relations Associate – Venture Capital</div>
-                </div>
-              </div>
-
-              <div class="timeline-entry">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company"><a href="https://www.keyhorse.vc/" target="_blank" rel="noopener noreferrer">Keyhorse Capital</a></div>
-                </div>
-                <div class="timeline-date">Sep 2021 – Dec 2021</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">Venture Capital Analyst · Contract</div>
-                </div>
-              </div>
-
-              <div class="timeline-entry">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company"><a href="https://www.bfm.fund/" target="_blank" rel="noopener noreferrer">The BFM Fund</a></div>
-                </div>
-                <div class="timeline-date">Jan 2021 – Jun 2021</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">Venture Capital Analyst · Contract</div>
-                </div>
-              </div>
-
-              <div class="timeline-entry">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company"><a href="https://www.crunchbase.com" target="_blank" rel="noopener noreferrer">Crunchbase</a></div>
-                </div>
-                <div class="timeline-date">Sep 2019 – Feb 2021</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">Outbound Sales Development Representative</div>
-                </div>
-              </div>
-
-              <div class="timeline-group">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company"><a href="https://sentry.io" target="_blank" rel="noopener noreferrer">Sentry.io</a></div>
-                </div>
-                <div class="timeline-date">Apr 2019 – Sep 2019</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">Outbound Sales Development Representative</div>
-                </div>
-                <div class="timeline-date">Jul 2018 – Mar 2019</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">Inbound Sales Development Representative</div>
-                </div>
-              </div>
-
-              <div class="timeline-entry">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company">EMR CPR</div>
-                </div>
-                <div class="timeline-date">Mar 2018 – Apr 2018</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">IT Project Manager</div>
-                </div>
-              </div>
-
-              <div class="timeline-entry">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company"><a href="https://chanzuckerberg.com" target="_blank" rel="noopener noreferrer">Chan Zuckerberg Initiative</a></div>
-                </div>
-                <div class="timeline-date">Aug 2017 – Oct 2017</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">Project Assistant – Recruiting Team · Contract</div>
-                </div>
-              </div>
-
-              <div class="timeline-entry">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company"><a href="https://en.wikipedia.org/wiki/First_Republic_Bank" target="_blank" rel="noopener noreferrer">First Republic Bank</a></div>
-                </div>
-                <div class="timeline-date">Sep 2015 – Aug 2017</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">Digital Banking Sales Associate</div>
-                </div>
-              </div>
-
-              <div class="timeline-group">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company">Cal State University East Bay</div>
-                </div>
-                <div class="timeline-date">Jul 2014 – Jul 2015</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">VP of Finance – Student Government Board</div>
-                </div>
-                <div class="timeline-date">Jul 2013 – Jul 2014</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">Director of Legislative Affairs – Student Government Board</div>
-                </div>
-              </div>
-
-              <div class="timeline-entry">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company">California State Student Association</div>
-                </div>
-                <div class="timeline-date">Jul 2013 – Jul 2014</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">Legislative Lobbying Officer – CSU System Student Government Board</div>
-                </div>
-              </div>
-
-            </div>
-
-            <div class="resume-section">
-              <h3>Education</h3>
-
-              <div class="timeline-entry">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company">Cal State University East Bay</div>
-                </div>
-                <div class="timeline-date">2017</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">Economics &amp; Political Science</div>
-                </div>
-              </div>
-
-              <div class="timeline-entry">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company">Impact Academy of Arts &amp; Technology</div>
-                </div>
-                <div class="timeline-date">2011</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">High School Diploma</div>
-                </div>
-              </div>
-
-            </div>
-
-            <div class="resume-section">
-              <h3>Certifications</h3>
-
-              <div class="timeline-entry">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company">UC Berkeley School of Law</div>
-                </div>
-                <div class="timeline-date">Jan 2021</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">Venture Capital University</div>
-                </div>
-              </div>
-
-              <div class="timeline-entry">
-                <div></div>
-                <div class="timeline-body tg-company">
-                  <div class="timeline-company">Techstars &amp; Kauffman Fellows</div>
-                </div>
-                <div class="timeline-date">Sep 2020</div>
-                <div class="timeline-body">
-                  <div class="timeline-role">Venture Deals 2020</div>
-                </div>
-              </div>
-
-            </div>
-
-          </div><!-- /#panel-experience -->
-
-          <!-- PROJECTS -->
-          <div class="panel" id="panel-projects" role="tabpanel">
-            <div class="project-grid" id="certifications-grid">
-              <!-- Past Projects + GitHub rendered by JS -->
-            </div>
-          </div><!-- /#panel-projects -->
-
-          <!-- EVENTS -->
-          <div class="panel" id="panel-events" role="tabpanel">
-            <div class="resume-section">
-              <h3>Events Attended</h3>
-              <div id="events-list">
-                <!-- Rendered by JS from CONTENT.events -->
-                <p class="placeholder-msg"><!-- FILL: add events to CONTENT.events in the script block --></p>
-              </div>
-            </div>
-            <div class="resume-section">
-              <h3>Speaking Engagements</h3>
-              <div id="speaking-list">
-                <!-- Rendered by JS from CONTENT.speaking -->
-                <p class="placeholder-msg"><!-- FILL: add speaking engagements to CONTENT.speaking in the script block --></p>
-              </div>
-            </div>
-          </div>
-
-          <!-- BLOG -->
-          <!-- BOOKSHELF -->
-          <div class="panel" id="panel-bookshelf" role="tabpanel">
-            <div class="resume-section">
-              <h3>Bookshelf</h3>
-            </div>
-            <div class="bookshelf-disclaimer">Inclusion in this library doesn't imply endorsement of the book, its contents, or its author.</div>
-            <div class="bookshelf-list" id="bookshelf-list">
-              <!-- Rendered by JS from CONTENT.books -->
-              <p class="placeholder-msg"><!-- FILL: add books to CONTENT.books in the script block --></p>
-            </div>
-          </div>
-
-
-        </div><!-- /.panel-container -->
-
-
-      </div><!-- /.inner -->
-    </div><!-- /.site-main -->
-  </div><!-- /.site-wrapper -->
-
-  <script src="content.js?v=4"></script>
   <script>
-    // ─────────────────────────────────────────
-    // CONTENT — edit via content/*.md + node build.js
-    // ─────────────────────────────────────────
-    if (typeof GITHUB_USERNAME === 'undefined') var GITHUB_USERNAME = 'FILL_ME';
-    var CONTENT = (typeof SITE_CONTENT !== 'undefined') ? SITE_CONTENT : {
-      bio: '', projects: [], instagram: [], linkedin: [], events: [], speaking: [], blog: [], books: []
-    };
-
-    // ─────────────────────────────────────────
-    // SCROLL NAV
-    // ─────────────────────────────────────────
-    var siteMain = document.querySelector('.site-main');
-
-    function setActiveTab(name) {
-      document.querySelectorAll('.tab-btn').forEach(function(b) {
-        var active = b.dataset.tab === name;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      // Scroll tab bar horizontally to keep active tab visible (mobile) — never scroll vertically
-      var tabBar = document.querySelector('.tab-bar');
-      var activeBtn = document.querySelector('.tab-btn[data-tab="' + name + '"]');
-      if (tabBar && activeBtn) {
-        var target = activeBtn.offsetLeft - (tabBar.clientWidth / 2) + (activeBtn.offsetWidth / 2);
-        tabBar.scrollLeft = target;
-      }
-    }
-
-    function scrollToPanel(panel) {
-      if (!panel) return;
-      var stickyHeight = (document.querySelector('.sticky-top') || {offsetHeight: 0}).offsetHeight;
-      // Accumulate offsetTop up to siteMain
-      var top = 0;
-      var el = panel;
-      while (el && el !== siteMain) {
-        top += el.offsetTop;
-        el = el.offsetParent;
-      }
-      siteMain.scrollTop = top - stickyHeight;
-    }
-
-    // Tab click → scroll to section
-    document.querySelectorAll('.tab-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        scrollToPanel(document.getElementById('panel-' + btn.dataset.tab));
-      });
-    });
-
-    // Scrollspy
-    var stickyTopEl = document.querySelector('.sticky-top');
-    siteMain.addEventListener('scroll', function() {
-      var stickyEl = stickyTopEl;
-      if (stickyEl) stickyEl.classList.toggle('is-stuck', siteMain.scrollTop > 5);
-      var offset = (stickyEl ? stickyEl.offsetHeight : 0) + 20;
-      var scrollTop = siteMain.scrollTop;
-      var active = null;
-      document.querySelectorAll('.panel[id]').forEach(function(panel) {
-        var top = 0;
-        var el = panel;
-        while (el && el !== siteMain) { top += el.offsetTop; el = el.offsetParent; }
-        if (top - offset <= scrollTop) active = panel;
-      });
-      if (!active) active = document.querySelector('.panel[id]');
-      if (active) setActiveTab(active.id.replace('panel-', ''));
-    });
-
-    // ─────────────────────────────────────────
-    // PROJECTS
-    // ─────────────────────────────────────────
-    function slugify(s) {
-      return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-    }
-
-    /** www.example.com label for project website buttons */
-    function urlDisplayLabel(urlStr) {
-      try {
-        var u = new URL(urlStr);
-        var h = u.hostname;
-        if (h.indexOf('www.') === 0) return h;
-        return 'www.' + h;
-      } catch (e) {
-        return urlStr;
-      }
-    }
-
-    function renderProjectCard(p) {
-      var pills = (p.tech || []).map(function(t) {
-        return '<span class="tech-pill">' + esc(t) + '</span>';
-      }).join('');
-      var links = '';
-      if (p.url)  links += '<a class="project-link-visit" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(urlDisplayLabel(p.url)) + '</a>';
-      if (p.repo) links += '<a class="project-link" href="https://github.com/' + esc(GITHUB_USERNAME) + '/' + esc(p.repo) + '" target="_blank" rel="noopener">⌥ GitHub</a>';
-
-      var mockupAttrs = '';
-      if (p.mockup) {
-        mockupAttrs += ' data-mockup="' + esc(p.mockup) + '"';
-        mockupAttrs += ' data-name="' + esc(p.name) + '"';
-        mockupAttrs += ' data-img="assets/images/projects/' + slugify(p.name) + '.png"';
-        if (p.url) mockupAttrs += ' data-url="' + esc(p.url) + '"';
-      }
-
-      var inner = '<div class="project-name">' + esc(p.name) + '</div>'
-        + '<div class="project-desc">' + esc(p.desc) + '</div>'
-        + '<div class="tech-pills">' + pills + '</div>'
-        + '<div class="project-links">' + links + '</div>'
-        + '<div class="project-stars" id="stars-' + esc(p.repo || p.name) + '"></div>';
-
-      if (p.mockup === 'iphone') {
-        var slug     = slugify(p.name);
-        var videoSrc = 'assets/videos/projects/' + slug + '.mp4';
-        var imgSrc   = 'assets/images/projects/' + slug + '.jpg';
-        var phoneHtml = '<div class="device-iphone">'
-          + '<div class="device-dynamic-island"></div>'
-          + '<div class="device-screen"><div class="device-screen-inner">'
-          + '<img class="device-img" src="' + imgSrc + '" alt="" onerror="this.style.display=\'none\'">'
-          + '<video class="device-video" src="' + videoSrc + '" loop muted playsinline onerror="this.style.display=\'none\'"></video>'
-          + '</div></div>'
-          + '<div class="device-camera-control"></div>'
-          + '</div>';
-        return '<div class="project-card project-card--iphone"' + mockupAttrs + '>'
-          + '<div class="project-card-text">' + inner + '</div>'
-          + '<div class="device-slot">' + phoneHtml + '</div>'
-          + '</div>';
-      }
-
-      return '<div class="project-card"' + mockupAttrs + '>' + inner + '</div>';
-    }
-
-    function renderProjects() {
-      var grid = document.getElementById('project-grid');
-      if (!CONTENT.projects.length) return;
-      var current = CONTENT.projects.filter(function(p) { return p.current; });
-      var html = '';
-      if (current.length) {
-        html += current.map(renderProjectCard).join('');
-      }
-      grid.innerHTML = html;
-
-      // GitHub star counts — fetch async, degrade gracefully
-      if (GITHUB_USERNAME !== 'FILL_ME') {
-        fetch('https://api.github.com/users/' + GITHUB_USERNAME + '/repos?per_page=100')
-          .then(function(r) { return r.json(); })
-          .then(function(repos) {
-            CONTENT.projects.forEach(function(p) {
-              if (!p.repo) return;
-              var match = repos.find(function(r) { return r.name === p.repo; });
-              if (match) {
-                var el = document.getElementById('stars-' + p.repo);
-                if (el) el.textContent = '★ ' + match.stargazers_count;
-              }
-            });
-            // star counts only — repo list section stays hidden
-          })
-          .catch(function() {}); // silent fail
-      }
-    }
-
-
-    // ─────────────────────────────────────────
-    // VIDEO IN-VIEW OBSERVER
-    // ─────────────────────────────────────────
-    function initVideoObserver() {
-      var observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          var video = entry.target;
-          if (entry.isIntersecting) {
-            video.play();
-          } else {
-            video.pause();
-            video.currentTime = 0;
-          }
-        });
-      }, { root: siteMain, threshold: 0.5 });
-
-      document.querySelectorAll('.device-video').forEach(function(video) {
-        observer.observe(video);
-      });
-    }
-
-    // ─────────────────────────────────────────
-    // CERTIFICATIONS
-    // ─────────────────────────────────────────
-    function renderCertifications() {
-      var grid = document.getElementById('certifications-grid');
-      if (!CONTENT.projects.length) return;
-      var past   = CONTENT.projects.filter(function(p) { return p.past; });
-      var github = CONTENT.projects.filter(function(p) { return p.github; });
-      var html = '';
-      if (past.length) {
-        html += '<div class="project-section-label">Past Projects</div>';
-        html += past.map(renderProjectCard).join('');
-      }
-      if (github.length) {
-        html += '<div class="project-section-label">GitHub</div>';
-        html += github.map(renderProjectCard).join('');
-      }
-      grid.innerHTML = html;
-    }
-
-    // ─────────────────────────────────────────
-    // SOCIAL
-    // ─────────────────────────────────────────
-    function renderSocial() {
-      document.querySelectorAll('.social-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          window.open(btn.dataset.url, '_blank', 'noopener,noreferrer');
-        });
-      });
-    }
-
-    // ─────────────────────────────────────────
-    // EVENTS
-    // ─────────────────────────────────────────
-    function renderEvents() {
-      if (!CONTENT.events.length) return;
-      var el = document.getElementById('events-list');
-      var byYear = groupByYear(CONTENT.events.slice().reverse());
-      el.innerHTML = renderYearGroups(byYear, function(e) {
-        return '<div class="list-entry">'
-          + '<div class="entry-date">' + esc(e.date) + '</div>'
-          + '<div class="entry-body">'
-          + '<div class="entry-title">' + esc(e.name) + '</div>'
-          + '<div class="entry-subtitle">' + esc(e.location) + '</div>'
-          + '</div>'
-          + ''
-          + '</div>';
-      });
-    }
-
-    // ─────────────────────────────────────────
-    // SPEAKING
-    // ─────────────────────────────────────────
-    function renderSpeaking() {
-      if (!CONTENT.speaking.length) return;
-      var el = document.getElementById('speaking-list');
-      var byYear = groupByYear(CONTENT.speaking);
-      el.innerHTML = renderYearGroups(byYear, function(s) {
-        var links = '';
-        if (s.videoUrl)  links += '<a class="entry-link" href="' + esc(s.videoUrl) + '" target="_blank" rel="noopener">▶ Video</a>';
-        if (s.slidesUrl) links += '<a class="entry-link" href="' + esc(s.slidesUrl) + '" target="_blank" rel="noopener">↗ Slides</a>';
-        return '<div class="list-entry">'
-          + '<div class="entry-date">' + esc(s.date) + '</div>'
-          + '<div class="entry-body">'
-          + '<div class="entry-title">' + esc(s.talk) + '</div>'
-          + '<div class="entry-subtitle">' + esc(s.event) + '</div>'
-          + (links ? '<div class="entry-links">' + links + '</div>' : '')
-          + '</div>'
-          + '</div>';
-      });
-    }
-
-    // ─────────────────────────────────────────
-    // BLOG
-    // ─────────────────────────────────────────
-    function renderBlog() {
-      if (!CONTENT.blog.length) return;
-      var el = document.getElementById('blog-list');
-      el.innerHTML = CONTENT.blog.map(function(post) {
-        return '<div class="blog-entry">'
-          + '<div class="blog-title">' + esc(post.title) + '</div>'
-          + '<div class="blog-date">' + esc(post.date) + '</div>'
-          + '<p class="blog-excerpt">' + esc(post.excerpt) + '</p>'
-          + '<a class="blog-read-more" href="' + esc(post.url) + '" target="_blank" rel="noopener">Read →</a>'
-          + '</div>';
-      }).join('');
-    }
-
-    // ─────────────────────────────────────────
-    // BOOKSHELF
-    // ─────────────────────────────────────────
-    function renderBookshelf() {
-      var el = document.getElementById('bookshelf-list');
-      if (!CONTENT.books || !CONTENT.books.length) return;
-
-      var readBooks  = CONTENT.books.filter(function(b) { return b.status === 'read'; });
-      var textbooks  = CONTENT.books.filter(function(b) { return b.status === 'textbook'; });
-
-      var subjectOrder  = ['Business', 'Personal Dev', 'Philosophy', 'History', 'Politics', 'Fiction'];
-      var textSubOrder  = ['Finance', 'Economics', 'Business', 'Policy', 'History', 'Science', 'Technology'];
-
-      function bookRow(b, showMeta) {
-        var stars = '';
-        if (b.stars) { for (var i = 1; i <= 5; i++) stars += '<span class="' + (i <= b.stars ? 'star-filled' : 'star-empty') + '">★</span>'; }
-        var meta = showMeta ? [b.edition ? b.edition + ' ed.' : '', b.year || ''].filter(Boolean).join(' · ') : '';
-        var query = encodeURIComponent((b.title || '') + (b.author ? ' ' + b.author : ''));
-        var href = 'https://annas-archive.org/search?q=' + query;
-        return '<div class="book-row">'
-          + '<div class="book-info">'
-          + '<div class="book-title"><a href="' + href + '" target="_blank" rel="noopener noreferrer">' + esc(b.title) + '</a></div>'
-          + (b.author ? '<div class="book-author">' + esc(b.author) + '</div>' : '')
-          + (meta ? '<div class="book-note">' + esc(meta) + '</div>' : '')
-          + (b.note ? '<div class="book-note">' + esc(b.note) + '</div>' : '')
-          + (stars ? '<div class="book-stars">' + stars + '</div>' : '')
-          + '</div></div>';
-      }
-
-      var html = '';
-
-      subjectOrder.forEach(function(subject) {
-        var sBooks = readBooks.filter(function(b) { return b.subject === subject; });
-        if (!sBooks.length) return;
-        html += '<div class="bookshelf-cat-heading">' + esc(subject) + '</div>';
-        var grouped = {}, ssOrder = [];
-        sBooks.forEach(function(b) {
-          var ss = b.subsubject || 'General';
-          if (!grouped[ss]) { grouped[ss] = []; ssOrder.push(ss); }
-          grouped[ss].push(b);
-        });
-        ssOrder.forEach(function(ss) {
-          html += '<div class="textbook-subject-heading">' + esc(ss) + '</div>';
-          grouped[ss].forEach(function(b) { html += bookRow(b, false); });
-        });
-      });
-
-      if (textbooks.length) {
-        html += '<div class="bookshelf-cat-heading">Textbooks</div>';
-        var tGrouped = {};
-        textbooks.forEach(function(b) {
-          var s = b.subject || 'Other';
-          if (!tGrouped[s]) tGrouped[s] = [];
-          tGrouped[s].push(b);
-        });
-        textSubOrder.forEach(function(subject) {
-          if (!tGrouped[subject] || !tGrouped[subject].length) return;
-          html += '<div class="textbook-subject-heading">' + esc(subject) + '</div>';
-          tGrouped[subject].forEach(function(b) { html += bookRow(b, true); });
-        });
-      }
-
-      el.innerHTML = html;
-    }
-
-    // ─────────────────────────────────────────
-    // UTILITIES
-    // ─────────────────────────────────────────
-    function esc(s) {
-      if (s == null) return '';
-      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-    }
-
-    function groupByYear(items) {
-      var map = {};
-      items.forEach(function(item) {
-        var y = item.year || (item.date ? item.date.split(' ').pop() : 'TBD');
-        if (!map[y]) map[y] = [];
-        map[y].push(item);
-      });
-      return map;
-    }
-
-    function renderYearGroups(byYear, rowFn) {
-      return Object.keys(byYear).sort(function(a,b){ return b - a; }).map(function(year) {
-        return '<div class="year-group">'
-          + '<div class="year-label">' + esc(year) + '</div>'
-          + '<div class="list-section">' + byYear[year].map(rowFn).join('') + '</div>'
-          + '</div>';
-      }).join('');
-    }
-
-    // ─────────────────────────────────────────
-    // TAB BUTTON WIRING
-    // ─────────────────────────────────────────
-    // BIO INJECTION
-    // ─────────────────────────────────────────
-    (function() {
-      var el = document.getElementById('about-bio');
-      if (el && CONTENT.bio) el.textContent = CONTENT.bio;
-    })();
-
-    // ─────────────────────────────────────────
-    // PAGE LOAD
-    // ─────────────────────────────────────────
-    window.addEventListener('load', function() {
-      renderSocial();
-      renderProjects();
-      renderCertifications();
-      initVideoObserver();
-      renderEvents();
-      renderSpeaking();
-      renderBlog();
-      renderBookshelf();
-      setActiveTab('about');
-
-      // Diagnostic — open browser console to see scroll container state
-      console.log('[nav] siteMain:', siteMain);
-      console.log('[nav] scrollHeight:', siteMain.scrollHeight, 'clientHeight:', siteMain.clientHeight, 'canScroll:', siteMain.scrollHeight > siteMain.clientHeight);
-
-      setTimeout(function() {
-        document.body.classList.remove('is-loading');
-      }, 100);
-    });
-
-    // ─────────────────────────────────────────
-    // VIDEO LOOP FADE
-    // ─────────────────────────────────────────
-    (function() {
-      var video = document.getElementById('bg-video');
-      var fade  = document.getElementById('bg-fade');
-      video.addEventListener('ended', function() {
-        fade.classList.add('visible');
-        video.currentTime = 0;
-        video.play();
-        requestAnimationFrame(function() {
-          requestAnimationFrame(function() {
-            fade.classList.remove('visible');
-          });
-        });
-      });
-    })();
-
-    // ─────────────────────────────────────────
-    // DARK MODE TOGGLE
-    // ─────────────────────────────────────────
-    (function() {
-      var btn = document.getElementById('dark-toggle');
-      if (!btn) return;
-      if (localStorage.getItem('dark-mode') === 'true') document.body.classList.add('dark');
-      btn.addEventListener('click', function() {
-        document.body.classList.toggle('dark');
-        localStorage.setItem('dark-mode', document.body.classList.contains('dark'));
-      });
-    })();
-
-    // ─────────────────────────────────────────
-    // MOBILE VIEWPORT HEIGHT FIX
-    // ─────────────────────────────────────────
-    (function() {
-      var isMobile = /android|iphone|ipad/i.test(navigator.userAgent);
-      if (isMobile) {
-        var setVh = function() {
-          document.documentElement.style.setProperty('--viewport-height', window.innerHeight + 'px');
-          document.documentElement.style.setProperty('--background-height', (window.innerHeight + 250) + 'px');
-        };
-        window.addEventListener('load', setVh);
-        window.addEventListener('orientationchange', function() { setTimeout(setVh, 100); });
-      }
-    })();
+    // Opening the source template directly should show the complete built page.
+    if (location.pathname.endsWith('/page.html')) location.replace('index.html' + location.search + location.hash);
+    try {
+      if (localStorage.getItem('jordan-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
   </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="library.css">
+  <script defer src="content.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#about">Skip to About</a>
+  <header class="masthead">
+    <div class="bar wrap">
+      <a href="#top" class="brand" aria-label="Jordan Leopold, home">
+        <svg viewBox="0 0 420 420" fill="currentColor" aria-hidden="true">
+          <path d="M0 210 153 57V230C153 254 122 282 88 299Z"/>
+          <path d="M210 0 229.5 19.5V257.5L312 318 210 420 114 324C158 299 187.5 263 187.5 230V22.5Z"/>
+          <path d="M264 54 420 210 336.5 293.5 264 240Z"/>
+        </svg>
+      </a>
+      <nav aria-label="Main" id="navigation">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#bookshelf">Bookshelf</a>
+        <a class="primary booking" href="https://cal.com/jordanleopold/30" target="_blank" rel="noopener noreferrer">
+  Book a call
+  <svg aria-hidden="true" width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="5" width="18" height="16" rx="2"/>
+    <path d="M7.5 3v4m9-4v4M3 10h18M7 14h1m3.5 0h1m3.5 0h1M7 17.5h1m3.5 0h1"/>
+  </svg>
+</a>
+      </nav>
+      <button class="theme" type="button" aria-label="Switch to light mode">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+          <path class="moon" d="M20.6 14.8A9 9 0 0 1 9.2 3.4a9 9 0 1 0 11.4 11.4Z"/>
+        </svg>
+      </button>
+      <button class="menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false"></button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <video class="portrait" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"
+        poster="assets/images/portrait.jpg" src="assets/videos/bg.mp4"></video>
+      <img class="loop-start" src="assets/images/loop-start.jpg" alt="" fetchpriority="low">
+      <div class="wrap hero-inner">
+        <h1>Jordan<br>Leopold<span>.</span></h1>
+        <p>Design engineer and founder of CENTUR.<br>I help startups sell and raise capital.</p>
+        <div class="hero-actions">
+          <button type="button" class="motion circle play" aria-label="Play background video"></button>
+        </div>
+      </div>
+    </div>
 
+    <section id="about" class="wrap section about">
+      <h2 class="label">About</h2>
+      <p class="bio">Jordan is a seasoned startup professional with experience in early-stage venture capital, go-to-market enterprise sales, and political strategy. He is a self taught AI software engineer (Design Engineer) &amp; Founder of CENTUR.</p>
+      <div class="services">
+        <div>
+          <h3>Startup sales</h3>
+          <p>I advise founders on ICP (Ideal Customer Profile) discovery and go-to-market sales strategies for early stage startups.</p>
+        </div>
+        <div>
+          <h3>Startup fundraising</h3>
+          <p>I advise founders on fundraising strategy, investor acquisition, and pitch refinement for early stage startups.</p>
+        </div>
+      </div>
+      <a class="primary booking" href="https://cal.com/jordanleopold/30" target="_blank" rel="noopener noreferrer">
+  Book a call
+  <svg aria-hidden="true" width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="5" width="18" height="16" rx="2"/>
+    <path d="M7.5 3v4m9-4v4M3 10h18M7 14h1m3.5 0h1m3.5 0h1M7 17.5h1m3.5 0h1"/>
+  </svg>
+</a>
+    </section>
 
+    <section id="work" class="wrap section">
+      <h2 class="label">Selected work</h2>
+      <div id="project-index"></div>
+    </section>
+
+    <section id="experience" class="wrap section">
+      <h2 class="label">Experience</h2>
+      <ol class="cv-list" role="list">
+  <li>
+    <strong><a href="https://startupiq.pro/" target="_blank" rel="noopener noreferrer">Startup IQ</a></strong>
+    <div>
+      <p>Founder · Full-time <span>Mar 2026 – Present</span></p>
+    </div>
+  </li>
+  <li>
+    <strong><a href="https://www.crunchbase.com/organization/newchip" target="_blank" rel="noopener noreferrer">Newchip Accelerator</a></strong>
+    <div>
+      <p>Investor Relations Associate – Venture Capital <span>Feb 2022 – Jan 2023</span></p>
+    </div>
+  </li>
+  <li>
+    <strong><a href="https://www.keyhorse.vc/" target="_blank" rel="noopener noreferrer">Keyhorse Capital</a></strong>
+    <div>
+      <p>Venture Capital Analyst <span>Sep 2021 – Dec 2021</span></p>
+    </div>
+  </li>
+  <li>
+    <strong><a href="https://www.bfm.fund/" target="_blank" rel="noopener noreferrer">The BFM Fund</a></strong>
+    <div>
+      <p>Venture Capital Analyst <span>Jan 2021 – Jun 2021</span></p>
+    </div>
+  </li>
+  <li>
+    <strong><a href="https://www.crunchbase.com" target="_blank" rel="noopener noreferrer">Crunchbase</a></strong>
+    <div>
+      <p>Outbound Sales Development Representative <span>Sep 2019 – Feb 2021</span></p>
+    </div>
+  </li>
+  <li>
+    <strong><a href="https://sentry.io" target="_blank" rel="noopener noreferrer">Sentry.io</a></strong>
+    <div>
+      <p>Outbound Sales Development Representative <span>Apr 2019 – Sep 2019</span></p>
+      <p>Inbound Sales Development Representative <span>Jul 2018 – Mar 2019</span></p>
+    </div>
+  </li>
+</ol>
+<details class="cv-earlier">
+  <summary>Earlier Roles</summary>
+  <ol class="cv-list" role="list" start="7">
+    <li>
+      <strong>EMR CPR</strong>
+      <div>
+        <p>IT Project Manager <span>Mar 2018 – Apr 2018</span></p>
+      </div>
+    </li>
+    <li>
+      <strong><a href="https://chanzuckerberg.com" target="_blank" rel="noopener noreferrer">Chan Zuckerberg Initiative</a></strong>
+      <div>
+        <p>Project Assistant – Recruiting Team <span>Aug 2017 – Oct 2017</span></p>
+      </div>
+    </li>
+    <li>
+      <strong><a href="https://en.wikipedia.org/wiki/First_Republic_Bank" target="_blank" rel="noopener noreferrer">First Republic Bank</a></strong>
+      <div>
+        <p>Digital Banking Sales Associate <span>Sep 2015 – Aug 2017</span></p>
+      </div>
+    </li>
+    <li>
+      <strong>Cal State University East Bay</strong>
+      <div>
+        <p>VP of Finance – Student Government Board <span>Jul 2014 – Jul 2015</span></p>
+        <p>Director of Legislative Affairs – Student Government Board <span>Jul 2013 – Jul 2014</span></p>
+      </div>
+    </li>
+    <li>
+      <strong>California State Student Association</strong>
+      <div>
+        <p>Legislative Lobbying Officer – CSU System Student Government Board <span>Jul 2013 – Jul 2014</span></p>
+      </div>
+    </li>
+  </ol>
+</details>
+<div class="cv-studies">
+  <div>
+    <h3>Education</h3>
+    <ol class="cv-list" role="list">
+      <li>
+        <strong>Cal State University East Bay</strong>
+        <div>
+          <p>Economics &amp; Political Science <span>2017</span></p>
+        </div>
+      </li>
+      <li>
+        <strong>Impact Academy of Arts &amp; Technology</strong>
+        <div>
+          <p>High School Diploma <span>2011</span></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+  <div>
+    <h3>Certifications</h3>
+    <ol class="cv-list" role="list">
+      <li>
+        <strong>UC Berkeley School of Law</strong>
+        <div>
+          <p>Venture Capital University <span>Jan 2021</span></p>
+        </div>
+      </li>
+      <li>
+        <strong>Techstars &amp; Kauffman Fellows</strong>
+        <div>
+          <p>Venture Deals 2020 <span>Sep 2020</span></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</div>
+
+    </section>
+    <section id="bookshelf" class="wrap section">
+      <h2 class="label">Bookshelf</h2>
+      <div id="books-content"></div>
+    </section>
+  </main>
+  <footer class="wrap section" id="connect">
+    <h2 class="label">Connect</h2>
+    <a class="primary booking" href="https://cal.com/jordanleopold/30" target="_blank" rel="noopener noreferrer">
+  Book a call
+  <svg aria-hidden="true" width="1.15em" height="1.15em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="5" width="18" height="16" rx="2"/>
+    <path d="M7.5 3v4m9-4v4M3 10h18M7 14h1m3.5 0h1m3.5 0h1M7 17.5h1m3.5 0h1"/>
+  </svg>
+</a>
+    <div class="links">
+      <nav aria-label="Social media">
+        <a href="https://www.linkedin.com/in/jordanleopold/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://www.youtube.com/@TheJordanLeopold" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <a href="https://x.com/jordansleopold" target="_blank" rel="noopener noreferrer">X ↗</a>
+        <a href="https://www.instagram.com/startupiq_/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://tiktok.com/@jordanleopold" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+        <a href="https://github.com/thejordanleopold" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 </body>
 </html>
