@@ -10,7 +10,7 @@ The site hosts Bebas Neue and Alexandria locally with their licenses in `assets/
 
 ## Editing
 
-Events are hidden. To restore the navigation link, section and entries, set `showEvents` to `true` in `build.js` and run `node build.js`.
+Selected Work and Events are hidden. To restore a section and its navigation link, set `showWork` or `showEvents` to `true` in `build.js` and run `node build.js`.
 
 - Edit the bio, GitHub username, projects, events, talks and books in `content/`. A GitHub project without a `repo` field appears in the archive as text.
 - Edit `page.html` for the layout, hero, advisory copy, navigation and social links. Edit `experience.html` for the résumé and `booking.html` for the calendar link used in the header, About section and footer.
