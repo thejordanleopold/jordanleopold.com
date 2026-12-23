@@ -90,22 +90,14 @@
     return row;
   }
 
-  function normalize(value) {
-    return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
-  }
-
   function renderBookshelf() {
     const mount = document.getElementById('books-content');
     const toolbar = element('div', 'shelf-tools');
-    const search = element('input');
-    search.type = 'search';
-    search.placeholder = 'Search title, author or subject';
-    search.setAttribute('aria-label', 'Search books by title, author or subject');
-    const results = element('span', 'shelf-count');
-    results.setAttribute('role', 'status');
+    const total = element('span', 'shelf-count', `${books.length} ${books.length === 1 ? 'book' : 'books'}`);
     const toggle = element('button', 'library-action', 'Expand all');
     toggle.type = 'button';
-    toolbar.append(search, results, toggle);
+    toggle.hidden = books.length === 0;
+    toolbar.append(total, toggle);
     const shelf = element('div', 'shelf');
     const disclaimer = element('p', 'shelf-note',
       "Inclusion in this library doesn't imply endorsement of the book, its contents, or its author.");
@@ -135,25 +127,24 @@
       if (subject === 'Textbooks') {
         orderedTopics.sort((a, b) => textbookOrder.indexOf(a) - textbookOrder.indexOf(b));
       }
-      const sections = orderedTopics.map(topic => {
+      let subjectTotal = 0;
+      for (const topic of orderedTopics) {
         const section = element('div', 'shelf-topic');
         const list = element('ul');
-        const rows = topics.get(topic).map(book => {
-          const row = bookRow(book);
-          list.append(row);
-          return { row, text: normalize([subject, topic, book.title, book.author, book.year].join(' ')) };
-        });
+        const topicBooks = topics.get(topic);
+        subjectTotal += topicBooks.length;
+        for (const book of topicBooks) list.append(bookRow(book));
         section.append(element('h4', 'library-caption', topic), list);
         details.append(section);
-        return { section, rows };
-      });
+      }
+      count.textContent = String(subjectTotal);
       shelf.append(details);
-      groups.push({ details, count, sections });
+      groups.push(details);
       details.addEventListener('toggle', updateToggle);
     }
 
     function allOpen() {
-      return groups.every(({ details }) => details.hidden || details.open);
+      return groups.every(details => details.open);
     }
 
     function updateToggle() {
@@ -162,42 +153,8 @@
 
     toggle.addEventListener('click', () => {
       const expand = !allOpen();
-      groups.forEach(({ details }) => { if (!details.hidden) details.open = expand; });
+      for (const details of groups) details.open = expand;
     });
-
-    let searching = false;
-    function filterBooks() {
-      const words = normalize(search.value).split(/\s+/).filter(Boolean);
-      let total = 0;
-      for (const group of groups) {
-        const { details, count, sections } = group;
-        let matches = 0;
-        for (const { section, rows } of sections) {
-          let visible = 0;
-          for (const { row, text } of rows) {
-            row.hidden = !words.every(word => text.includes(word));
-            if (!row.hidden) visible++;
-          }
-          section.hidden = !visible;
-          matches += visible;
-        }
-        details.hidden = !matches;
-        count.textContent = String(matches);
-        if (words.length) {
-          if (!searching) group.wasOpen = details.open;
-          details.open = !!matches;
-        } else if (searching) {
-          details.open = group.wasOpen;
-        }
-        total += matches;
-      }
-      searching = words.length > 0;
-      results.textContent = total ? `${total} ${total === 1 ? 'book' : 'books'}` : 'No matching books';
-      toggle.hidden = !total;
-      updateToggle();
-    }
-    search.addEventListener('input', filterBooks);
-    filterBooks();
   }
 
   if (document.getElementById('events-content')) renderEvents();
